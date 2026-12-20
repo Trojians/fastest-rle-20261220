@@ -30,9 +30,11 @@ the dense path maps its piece to the empty string.
 import os
 
 os.umask(18)
-indir = os.getenv('MAKEFUN_INPUT_DIR', '/input')
+getenv = os.getenv
+indir = getenv('MAKEFUN_INPUT_DIR', '/input')
 name = os.listdir(indir)[0]
-s = open(indir + '/' + name, 'rb').read()
+with open(indir + '/' + name, 'rb') as fh:
+    s = fh.read()
 n = len(s)
 x = int.from_bytes(s, 'little')
 d = (x ^ (x >> 8)).to_bytes(n, 'little') if n else b''
@@ -105,5 +107,6 @@ else:
     else:
         out = b''.join(map(table.__getitem__, pieces))
 
-open(os.getenv('MAKEFUN_OUTPUT_DIR', '/output') + '/' + name[:-2] + 'out',
-     'wb').write(out)
+with open(getenv('MAKEFUN_OUTPUT_DIR', '/output') + '/' + name[:-2] + 'out',
+          'wb') as fh:
+    fh.write(out)
